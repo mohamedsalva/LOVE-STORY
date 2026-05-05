@@ -1,0 +1,418 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locked With Love ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe6e6 100%);
+            color: #000;
+            text-align: center;
+            font-weight: bold;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: #ff4d6d;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: none; 
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 20px;
+            margin: 2px;
+        }
+
+        .navbar button:hover, .navbar button.active-btn {
+            background-color: white;
+            color: #ff4d6d;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-height: 300px;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 3rem; }
+
+        #login-area { margin-top: 50px; }
+
+        input[type="password"] {
+            padding: 12px;
+            border-radius: 25px;
+            border: 2px solid #ff4d6d;
+            outline: none;
+            width: 200px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .page-section { display: none; animation: fadeIn 0.5s ease; }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-action {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        img { max-width: 100%; border-radius: 10px; margin: 15px 0; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+        
+        /* Player mkhabbi */
+        #bg-music { display: block; width: 100%; margin-top: 20px; }
+        .photo-grid img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .photo-grid img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.8); /* Red glow effect */
+        }
+
+        .photo-grid p {
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .photo-grid p.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-grid img {
+            position: relative;
+        }
+
+        .photo-grid img::before {
+            content: "Click on the image";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .photo-grid img:hover::before {
+            opacity: 1;
+        }
+
+        .photo-grid div {
+            position: relative;
+            text-align: center;
+        }
+
+        .photo-grid div::before {
+            content: "CLICK";
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            text-transform: uppercase;
+            animation: glow 1s infinite alternate;
+        }
+
+        .photo-grid div::after {
+            content: "❤️";
+            display: block;
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            margin-top: -5px;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 15px #ff4d6d;
+            }
+            to {
+                text-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop controls preload="auto">
+        <source src="kolo-laha.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="navbar" id="main-nav">
+        <button onclick="showPage('home')" class="active-btn" id="btn-home">Home</button>
+        <button onclick="showPage('story')" id="btn-story">Story</button>
+        <button onclick="showPage('gallery')" id="btn-gallery">Gallery</button>
+        <button onclick="showPage('reasons')" id="btn-reasons">Reasons</button>
+        <button onclick="showPage('memories')" id="btn-memories">Memories</button>
+        <button onclick="showPage('music')" id="btn-music">Music</button>
+        <button onclick="showPage('future')" id="btn-future">Future</button>
+        <button onclick="showPage('quiz')" id="btn-quiz">Quiz</button>
+        <button onclick="showPage('letter')" id="btn-letter">Letter</button>
+    </div>
+
+    <div class="container">
+        <div id="home" class="page-section active">
+            <h1>Salam Benti ❤️</h1>
+            <div id="login-area">
+                <p>Kntmna t3jbk had Gift li sybt lik bkol 7ob❤️
+                <input type="password" id="secretInput" placeholder="Enter Secret Code...">
+                <br>
+                <button class="btn-action" onclick="checkCode()">Open My Heart 🔑</button>
+                <p id="error-msg" style="color: red; display: none; font-size: 0.8rem; margin-top: 10px;">Oups! Code ghalat. 😉</p>
+            </div>
+            
+            <div id="welcome-msg" style="display: none;">
+                <p>Bravo! Daba l-moussiqa khdama w t9der t-chouf kolchi. ✨</p>
+                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWl3N2I3NGE3a3d3c2c5ajl3NzY5bHNnMGg4NHpjOXZlaGk2dThiayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ynvfovKYwR2esnWy5B/giphy.gif"
+                <br>
+                <button class="btn-action" onclick="toggleMusic()" style="background: #555; font-size: 0.8rem;">PLAY-PAUSE MUSIC
+            </div>
+        </div>
+
+        <div id="story" class="page-section">
+            <h1>9isstna bikhtisar 📖</h1>
+            <p class="arabic-text">كنت انسان ضرب دنيا ممسوقش لها حتال نهار لوعيت بلي غير كنديع وقتي وليديا صارفين عليا بصح كملت قريتي و عرفت بلي هاد طريق ممسلكنش خدت لباك ديلي و خترت نمشي نرتاح بابا و نخدم بلاصتو و نتحمل مسؤلية وخا كبيرة عليا حتى أنا بغيت نخرج و ندور و نسافر بصح خترت نتحمل مسؤولية من صغري بش نكسب تقا تاع وليديا و حمدالله ربي مخيبنش او كسبت ديك تقا و حتى لمسؤلية بلاست موالات  كتخلعني بديت كنخدم و نتقاتل بش من بعد نكون راضي براسي و راضين بيا وليديا ، 8-8-2025 هاد نهار فين تبدلات حياتي و شفت أحسن بنت و سبحان الله بنت ف أية من الجمال و مأدبة و محترمة راسها خديت أول خطوة ديلي و سولت علاش كتفتح و جواب كان غير على دكشي لي فبالي من داك نهار قلت غادي نعاونه بش توصل A1 أنا مسحبش ليا بلي صعبة ولكن نيتي كانت صافية بزاااف نيتي نعاونه و بقيت على كلمتي وصلنا ليA3 و منين شفت gallery عرفت لش قالت صعبة صافي فقدت أمل محيت كنشوف راسي منقدرش ، من بعد خترت نقرب لها نيتي محيت عرف بلي كيجوها بزاف تاع بنادم بش اهدار معها قلت نقرب منها كى صديق و صراحة نجحت فهد لخطوة و بقيت كل مرة مع 11:00 كنسول فيها و صافي مكنعودش نهدر معها حتال
+كانت مزيان هادشي لي باغي مكانتش مزيان كنحاول نواسيها وسط لايف و نظحكها و كنت كنجح ربماا دازت ليا داز صيف كامل و انا مدوزو غير معها غير لايف هضرا فالخاص مكانتش شويا طورت و عودت ليها على راسي و شني دوزت و حتى هي دارت نفس الحاجة
+و منين تأكدت بلي بدات كتيق فيا نهار عودات ليا اول سر ليها و مخبياه على كلشي وخا هما قداام و جاو قبل مني لي هو هدا</p>
+            <img id="secret-image" src="first secret.jpg" alt="First Secret" style="max-width: 100%; border-radius: 10px; margin-top: 15px; display: none;">
+            <button class="btn-action" onclick="toggleImage()" style="margin-top: 10px;">Show Image</button>
+            <p class="arabic-text" style="margin-top: 15px;">وسبحان الله فنفس اللحظة بانو هاد زوج طيارات و رسمو هاد القلب و صورتو و صيفتو ليها باش تشوف داك المنظر</p>
+            <video id="secret-video" style="max-width: 100%; border-radius: 10px; margin-top: 15px; display: none;" controls>
+                <source src="sign.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <button class="btn-action" onclick="toggleVideo()" style="margin-top: 10px;">Show Video</button>
+            <p class="arabic-text" style="margin-top: 15px;">دازو ايام و ايام و بقيت على هاد شكل ومعمرني غلطت معها فشي حاجة و ديما كنت و مزال كنعملها فحال شي اميرة كيف كنعامل ختى كنعملها حتى جا نهار لي عترفات ليا بحبها درت راسي مفهمتش باش نزيد نتأكد ولكن كنت مأكد بلي دكشي لي فكرة فيه هو لي كين حفصة كتبغيني و خا كنت على ياقين معمرها غادي تبغيني نهار عودات فالايف بلي هادشي غير مضيعة للوقت و فقدت الامل بصح ربي الا شاف شي واحد ماشي بالنية غادي افرج عليه و فتح ليا قلبها و بغاتني</p>
+            <img id="confession-image" src="first secret.jpg" alt="First Secret" style="max-width: 100%; border-radius: 10px; margin-top: 15px; display: none;">
+            <button class="btn-action" onclick="toggleConfessionImage()" style="margin-top: 10px;">Show Image</button>
+            <p class="arabic-text" style="margin-top: 15px;">صافي هنا دخلات حياتي وحد بنت الناس لي اصلا قلالوو و كنحمد الله لقيت وحد منهم و كسبتها بفضل الله ❤️</p>
+        </div>
+        <div id="gallery" class="page-section">
+            <h1>Album dyal ajmal amira 📸</h1>
+            <div class="photo-grid">
+                <div>
+                    <img src="hafsa6.jpg" alt="Placeholder" style="max-width: 100%; border-radius: 10px;">
+                    <p style="text-align: center; margin-top: 5px;">وباختصار هاد الروح الطيبة و صفاوت القلب و النية صافية هي أجمل هدية عطاهالي القدر اولا المكتوب ونعمة كنشكر الله عليها كل نهار</p>
+                </div>
+                <div>
+                    <img src="hafsa3.jpg" alt="Hafsa 3" style="max-width: 100%; border-radius: 10px;">
+                    <p style="text-align: center; margin-top: 5px;">حفصة حنانها بحال حنان الام مهما بعدت كنرجع ليه ونحس بالأمان</p>
+                </div>
+                <div>
+                    <img src="hafsa4.jpg" alt="Hafsa 4" style="max-width: 100%; border-radius: 10px;">
+                    <p style="text-align: center; margin-top: 5px;">صوتها ماشاء الله كالم كتخلي روحي ترتاح و تبقا غير تسمع ليها و كتجري على القلق وكتعمرني بالراحة</p>
+                </div>
+                <div>
+                    <img src="hafsa2.jpg" alt="Hafsa 2" style="max-width: 100%; border-radius: 10px;">
+                    <p style="text-align: center; margin-top: 5px;">حفصة عينيها و هما لي شفت و شفت فيهم البراءة و صفاء الروح عينيها بحر غارق فيه وكل نظرة منها كتخلي قلبي اطمأن بلي ختاريت بنت ناس و الاصل</p>
+                </div>
+                <div>
+                    <img src="hafsa5.jpg" alt="Hafsa 5" style="max-width: 100%; border-radius: 10px;">
+                    <p style="text-align: center; margin-top: 5px;">حفصة هي النور اللي كيضوي أيامي والابتسامة اللي كترد فيا الروح</p>
+                </div>
+            </div>
+        </div>
+        <div id="reasons" class="page-section">
+            <h1>lman kyrj3 lfadl ?🌹</h1>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="position: relative; perspective: 1000px;">
+                    <div style="width: 300px; height: 300px; position: relative; transform-style: preserve-3d; transition: transform 0.6s;" class="flip-container">
+                        <img src="mokhtar.jpg" alt="Mokhtar" style="width: 100%; height: 100%; border-radius: 10px; backface-visibility: hidden;">
+                        <p style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotateY(180deg); backface-visibility: hidden; text-align: center; width: 90%;">عمي المختار نتا كلام لي فحقك منقدرش نوصفو كامل قليل فحقك هادشي لي غنكول عمي المختار راك راجل خدام بجهد كبير وعطيت من صحتك باش تفرح ولادك وتشوفهم بخير وخا داكشي لي داز عليك شوف ما شاء الله عليك وقفت على رجليك وحافظتي على استقرار تاع العائلة عمي المختار دير فبالك من داكشي لي عودات ليا بنتك هدشي لي درتي راه قدوة بالنسبة ليا تعلمت منك الصبر وكيفاش مخليتي حتى واحد يدخل بيناتكم ربي يحفظك ويشفيك يا ربي ويطول فعمرك نتا وخالتي حنان </p>
+                        <p style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotateY(180deg); backface-visibility: hidden; text-align: center; width: 90%;">عمي المختار نتا كلام لي فحقك منقدرش نوصفو كامل قليل فحقك هادشي لي غنكول عمي المختار راك راجل خدام بجهد كبير وعطيت من صحتك باش تفرح ولادك وتشوفهم بخير وخا داكشي لي داز عليك شوف ما شاء الله عليك وقفت على رجليك وحافظتي على استقرار تاع العائلة عمي المختار دير فبالك من داكشي لي عودات ليا بنتك هدشي لي درتي راه قدوة بالنسبة ليا تعلمت منك الصبر وكيفاش مخليتي حتى واحد يدخل بيناتكم ربي يحفظك ويشفيك يا ربي ويطول فعمرك نتا وخالتي حنان </p>
+                    </div>
+                </div>
+                <div style="position: relative; perspective: 1000px;">
+                    <div style="width: 300px; height: 300px; position: relative; transform-style: preserve-3d; transition: transform 0.6s;" class="flip-container">
+                        <img src="hanane.jpg" alt="Hanane" style="width: 100%; height: 100%; border-radius: 10px; backface-visibility: hidden;">
+                        <p style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotateY(180deg); backface-visibility: hidden; text-align: center; width: 90%;">خالتي حنان مرا حنونة وقلبها بيض وشخصيتها قوية ومتزنة مرة بألف راجل بحكمتها وعقلها وفية لزوجها ودارها عامرة بالمحبة والاحترام باين عليها الأصل والتربية وكلامها ديما فبلاصتو وحضورها كيخلي الواحد يرتاح ولكن اللي يدير شي حاجة ما يعجبهاش كيبان ليه الوجه اخر ديالها بهدوء وبطريقة مفهومة بلا صداع ولا قلة حشمة غير باش تبقى الدار مجموعة ومهنية الله يحفظ خالتي حنان ويطول فعمرها ويخليها ديما بركة فدارها </p>
+                    </div>
+                </div>
+            </div>
+            <p>شكرا ليكم بزاف ربيتو بنتكم احسن تربيا و الله يرحم لي رباكم❤️</p>
+        </div>
+
+        <style>
+            .flip-container:hover {
+                transform: rotateY(180deg);
+            }
+        </style>
+
+        <div style="margin-top: 40px; text-align: center;">
+            <label for="volume-control" style="font-size: 1.2rem; color: inherit;">Adjust Volume:</label>
+            <input type="range" id="volume-control" min="0" max="1" step="0.1" value="1" style="margin-left: 10px;">
+        </div>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <button id="toggle-theme" class="btn-action" style="font-size: 1rem;">Dark-Light Mode</button>
+        </div>
+
+        <script>
+            const volumeControl = document.getElementById('volume-control');
+            const audioElement = document.getElementById('bg-music');
+            volumeControl.addEventListener('input', () => {
+                audioElement.volume = volumeControl.value;
+            });
+
+            const toggleThemeButton = document.getElementById('toggle-theme');
+            toggleThemeButton.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+            });
+        </script>
+
+        <style>
+            .dark-mode {
+                background: #121212;
+                color: #ffffff;
+            }
+
+            .dark-mode .navbar {
+                background-color: #333333;
+            }
+
+            .dark-mode .btn-action {
+                background-color: #ffffff;
+                color: #333333;
+            }
+        </style>
+        <div id="memories" class="page-section"><h1>Dikrayat 💭</h1><p>Kolchi hna.</p></div>
+        <div id="music" class="page-section"><h1>Playlist 🎵</h1><p>Aghani l-7ob.</p></div>
+        <div id="future" class="page-section"><h1>Ahlam 💍</h1><p>Mostaqbalna.</p></div>
+        <div id="quiz" class="page-section"><h1>Quiz ❓</h1><p>Test your love.</p></div>
+        <div id="letter" class="page-section"><h1>Rissala 💌</h1><p>L'amour...</p></div>
+    </div>
+
+    <script>
+        const SECRET_CODE = "143"; 
+        const audio = document.getElementById('bg-music');
+
+        function checkCode() {
+            const input = document.getElementById('secretInput').value;
+            const error = document.getElementById('error-msg');
+            const loginArea = document.getElementById('login-area');
+            const welcomeMsg = document.getElementById('welcome-msg');
+            const nav = document.getElementById('main-nav');
+
+            if (input === SECRET_CODE) {
+                loginArea.style.display = 'none';
+                welcomeMsg.style.display = 'block';
+                nav.style.display = 'flex';
+                
+                // Khdem l-moussiqa hna!
+                audio.play().catch(e => console.log("Audio play failed:", e));
+            } else {
+                error.style.display = 'block';
+            }
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play().catch(e => {
+                    console.log("Audio play failed:", e);
+                    alert("Audio playback failed. Try checking browser permissions or running from a web server.");
+                });
+            } else {
+                audio.pause();
+            }
+        }
+
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            const buttons = document.querySelectorAll('.navbar button');
+            buttons.forEach(b => b.classList.remove('active-btn'));
+            document.getElementById('btn-' + pageId).classList.add('active-btn');
+        }
+
+        function toggleImage() {
+            const img = document.getElementById('secret-image');
+            const button = document.querySelector('button[onclick="toggleImage()"]');
+            if (img.style.display === 'none') {
+                img.style.display = 'block';
+                button.textContent = 'Hide Image';
+            } else {
+                img.style.display = 'none';
+                button.textContent = 'Show Image';
+            }
+        }
+
+        function toggleVideo() {
+            const video = document.getElementById('secret-video');
+            const button = document.querySelector('button[onclick="toggleVideo()"]');
+            if (video.style.display === 'none') {
+                video.style.display = 'block';
+                button.textContent = 'Hide Video';
+            } else {
+                video.style.display = 'none';
+                button.textContent = 'Show Video';
+            }
+        }
+
+        function toggleConfessionImage() {
+            const img = document.getElementById('confession-image');
+            const button = document.querySelector('button[onclick="toggleConfessionImage()"]');
+            if (img.style.display === 'none') {
+                img.style.display = 'block';
+                button.textContent = 'Hide Image';
+            } else {
+                img.style.display = 'none';
+                button.textContent = 'Show Image';
+            }
+        }
+
+        document.querySelectorAll('.photo-grid img').forEach(img => {
+            img.addEventListener('click', () => {
+                const caption = img.nextElementSibling;
+                if (caption.classList.contains('show')) {
+                    caption.classList.remove('show');
+                    setTimeout(() => caption.style.display = 'none', 300); // Wait for animation to finish
+                } else {
+                    caption.style.display = 'block';
+                    setTimeout(() => caption.classList.add('show'), 10); // Trigger animation
+                }
+            });
+        });
+    </script>
+</body>
+</html>
